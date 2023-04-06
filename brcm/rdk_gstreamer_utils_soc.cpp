@@ -191,6 +191,15 @@ namespace rdk_gstreamer_utils
             caps_string = g_strdup_printf("audio/mpeg, mpegversion=4, enable-svp=(string)%s", svpenabled ? "true" : "false");
             *audioaac = true;
         }
+        else if (pAttrib->mCodecParam.compare(0, 4, std::string("lpcm")) == 0)
+        {
+            LOG_RGU("####### Using LPCM\n");
+            caps_string = g_strdup_printf("audio/x-raw,format=S16LE,rate=(int)%u,channels=(int)%u,enable-svp=(string)%s",
+                                        pAttrib->mSamplesPerSecond,
+                                        pAttrib->mNumberOfChannels,
+                                        svpenabled ? "true" : "false");
+            *audioaac = false;
+        }
         else
         {
             LOG_RGU("####### Using EAC3 \n");
